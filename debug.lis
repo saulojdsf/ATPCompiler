@@ -1,0 +1,6 @@
+  Before modify,  MTOT = 86656
+  LSTNEW(1) = 252
+  LSTNEW(7) = 700
+  After  modify,  MTOT = 79880
+  B4 modify, LSTNEW(29) = 1
+     modify, LSTNEW(29) = 1

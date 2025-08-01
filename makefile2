@@ -1,0 +1,60 @@
+# File: makefile_err
+# Purpose: compile and link atp
+#
+# If you can't make tpbig.exe with default Makefile.
+# The location of libraries is explicitly written in $(LIBRARY)
+#   -Lc:/atp/atpmingw/make/MinGW/lib
+# Object file crt2.o is copied to work directory before linking.
+#   copy c:\atp\atpmingw\make\MinGW\lib\crt2.o > null
+#
+ATPDIR = c:/atp
+IMAGE  = ../mytpbig/mytpbig.exe
+
+CC=gcc.exe
+FOR=g77.exe
+
+OBJECTS =analyt.o \
+	comtac.o \
+	devt69.o \
+	dimdef.o \
+	fgnmod.o \
+	hopcod.o \
+	newmods.o \
+	user10.o \
+	usernl.o \
+	usrfun.o \
+	nlelem.o \
+	user96.o \
+	userline.o \
+	crandom.o \
+	cfun.o \
+	cmodel.o
+
+INSFILE	= blkcom.ins \
+	comta1.ins \
+	comta2.ins \
+	comta3.ins \
+	deksal.ins \
+	dekspy.ins \
+	labl03.ins \
+	sixty4.ins \
+	space2.ins \
+	tacsar.ins
+
+CFLAGS =  -DUNDERSCORE -O2
+FFLAGS = -O2
+
+ATPLIBDIR = $(ATPDIR)/atpmingw/make
+
+LIBRARY = $(ATPLIBDIR)/tpbig.a $(ATPLIBDIR)/dismg7.a \
+          -L$(ATPLIBDIR)/MinGW/lib -lgdi32
+
+all:	$(IMAGE)
+
+.f.o:
+	$(FOR) -c $(FFLAGS) $<
+.c.o:
+	$(CC) -c $(CFLAGS) $<
+
+$(IMAGE) : $(OBJECTS) $(INSFILE)
+	$(FOR) -s -o $(IMAGE) $(OBJECTS) $(LIBRARY)

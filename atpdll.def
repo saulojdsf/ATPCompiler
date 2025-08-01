@@ -1,0 +1,7 @@
+; c:\mingw\bin\dlltool --base-file C:\Users\saulo\AppData\Local\Temp\cca36412.base --output-exp atpdll.exp --dllname atpdll.dll --output-def atpdll.def --exclude-symbol=DllMainCRTStartup@12 --def C:\Users\saulo\AppData\Local\Temp\cca36412.def --output-lib atpdll.a
+EXPORTS
+	finvert_ @ 1
+	fromt69_ @ 2
+	funcdll_ @ 3
+	lookup_ @ 4
+	egauss_ @ 5
